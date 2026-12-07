@@ -156,7 +156,7 @@ nav.menu a:hover{color:var(--madeira)}
 .calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .calh button{width:40px;height:40px;border:1px solid var(--linha);background:#fff;border-radius:3px;cursor:pointer;font-size:18px}
 .months{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.mt{font:600 20px "Cormorant Garamond",serif;text-transform:capitalize;margin-bottom:6px;color:var(--verde)}
+.mt{font:600 20px "Cormorant Garamond",serif;margin-bottom:6px;color:var(--verde)}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
 .wd{font-size:12px;color:var(--cinza);padding:4px 0}
 .day{height:38px;border:0;background:transparent;cursor:pointer;font-size:15px;color:var(--texto)}
@@ -257,7 +257,7 @@ const room=()=>rooms.find(r=>r.id===st.room);
 
 function drawRooms(){$('rooms').innerHTML=rooms.map(r=>`<article class="quarto${r.id===st.room?' on':''}"><img src="img/${r.img}.jpg" alt="${r.alt}" loading="lazy"><div class="in"><h3>${r.name}</h3><p>${r.txt}</p><ul>${r.feat.map(f=>`<li>${f}</li>`).join('')}<li>Até ${r.cap} pessoas</li></ul><div class="pe"><span>a partir de <b>${brl(r.price)}</b> / noite</span><button class="btn" data-r="${r.id}">Ver datas</button></div></div></article>`).join('');
 $('qsel').innerHTML=rooms.map(r=>`<option value="${r.id}"${r.id===st.room?' selected':''}>${r.name}</option>`).join('')}
-function month(y,m){const first=D(y,m,1),n=D(y,m+1,0).getDate(),off=first.getDay();let h=`<div><div class="mt">${first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><div class="grid7">`+['D','S','T','Q','Q','S','S'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div></div>'.repeat(off);
+function month(y,m){const first=D(y,m,1),n=D(y,m+1,0).getDate(),off=first.getDay();let h=`<div><div class="mt">${(s=>s[0].toUpperCase()+s.slice(1))(first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</div><div class="grid7">`+['D','S','T','Q','Q','S','S'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div></div>'.repeat(off);
 for(let d=1;d<=n;d++){const dt=D(y,m,d),past=dt<today,bk=booked(st.room,dt);let c='day';if(bk)c+=' bk';
 if(st.ci&&+dt===+st.ci||st.co&&+dt===+st.co)c+=' sel';else if(st.ci&&st.co&&dt>st.ci&&dt<st.co)c+=' mid';
 const dis=past||(bk&&!(st.ci&&!st.co&&dt>st.ci&&free(st.ci,dt)));
